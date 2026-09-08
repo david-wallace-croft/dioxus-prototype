@@ -17,7 +17,10 @@ fn main() {
   // WARNING: Setting level to TRACE causes a problem with pre-rendering
   logger::init(Level::INFO).expect("Failed to initialize logger");
 
-  info!("CroftSoft Dioxus Prototype v{}", env!("CARGO_PKG_VERSION"));
+  info!(
+    "CroftSoft Dioxus Prototype v{} \u{00a9} 2022-2026 CroftSoft Inc",
+    env!("CARGO_PKG_VERSION")
+  );
 
   dioxus::LaunchBuilder::new()
     // Set the server config only if we are building the server target
