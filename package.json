@@ -1,7 +1,7 @@
 {
   "devDependencies": {
     "http-server": "^14.1.1",
-    "prettier": "^3.7.4",
+    "prettier": "^3.9.6",
     "shx": "^0.4.0"
   },
   "scripts": {
