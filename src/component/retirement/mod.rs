@@ -72,7 +72,7 @@ pub fn Retirement() -> Element {
   input {
     size: "10",
     oninput: move |event| on_input(
-      event,
+      &event,
       &mut reset_button_disabled,
       &mut retirement_income),
     r#type: "text",
@@ -96,7 +96,7 @@ pub fn Retirement() -> Element {
   input {
     size: "10",
     oninput: move |event| on_input(
-      event,
+      &event,
       &mut reset_button_disabled,
       &mut investment_years),
     r#type: "text",
@@ -123,7 +123,7 @@ pub fn Retirement() -> Element {
   input {
     size: "10",
     oninput: move |event| on_input(
-      event,
+      &event,
       &mut reset_button_disabled,
       &mut investment_interest),
     r#type: "text",
@@ -147,7 +147,7 @@ pub fn Retirement() -> Element {
   input {
     size: "10",
     oninput: move |event| on_input(
-      event,
+      &event,
       &mut reset_button_disabled,
       &mut retirement_interest),
     r#type: "text",
@@ -175,7 +175,7 @@ pub fn Retirement() -> Element {
   input {
     size: "10",
     oninput: move |event| on_input(
-      event,
+      &event,
       &mut reset_button_disabled,
       &mut retirement_tax_rate),
     r#type: "text",
@@ -199,7 +199,7 @@ pub fn Retirement() -> Element {
   input {
     size: "10",
     oninput: move |event| on_input(
-      event,
+      &event,
       &mut reset_button_disabled,
       &mut retirement_inflation),
     r#type: "input",
@@ -425,7 +425,7 @@ fn on_click_reset_button(
 }
 
 fn on_input(
-  event: Event<FormData>,
+  event: &Event<FormData>,
   reset_button_disabled: &mut Signal<bool>,
   state: &mut Signal<String>,
 ) {

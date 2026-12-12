@@ -47,7 +47,7 @@ pub fn Flashcard() -> Element {
     disabled: *show_button_disabled_signal.read(),
     on_click: move |event| on_click_show_button(
       card.correct_answer_index,
-      event,
+      &event,
       &mut link_button_disabled_signal,
       &mut modes_signal,
       &mut show_button_disabled_signal,
@@ -55,7 +55,7 @@ pub fn Flashcard() -> Element {
   }
   LinkButton {
     disabled: *link_button_disabled_signal.read(),
-    on_click: on_click_link_button,
+    on_click: |event| on_click_link_button(&event),
   }
   }
   div {
@@ -74,7 +74,7 @@ pub fn Flashcard() -> Element {
         mode: modes_signal.with(|modes| modes[index]),
         on_click: move |event| on_click_answer_button(
           card.correct_answer_index,
-          event,
+          &event,
           index,
           &mut link_button_disabled_signal,
           &mut message_signal,
@@ -93,7 +93,7 @@ pub fn Flashcard() -> Element {
 
 fn on_click_answer_button(
   correct_answer_index: usize,
-  event: MouseEvent,
+  event: &MouseEvent,
   index: usize,
   link_button_disabled_signal: &mut Signal<bool>,
   message_signal: &mut Signal<String>,
@@ -136,7 +136,7 @@ fn on_click_flashcard(message_signal: &mut Signal<String>) {
   message_signal.set("Click on an answer button to continue.".to_owned());
 }
 
-fn on_click_link_button(event: MouseEvent) {
+fn on_click_link_button(event: &MouseEvent) {
   info!("Clicked! {event:?}");
 
   let _ = window().unwrap().open_with_url_and_target(
@@ -147,7 +147,7 @@ fn on_click_link_button(event: MouseEvent) {
 
 fn on_click_show_button(
   correct_answer_index: usize,
-  event: MouseEvent,
+  event: &MouseEvent,
   link_button_disabled_signal: &mut Signal<bool>,
   modes_signal: &mut Signal<Vec<Mode>>,
   show_button_disabled_signal: &mut Signal<bool>,
