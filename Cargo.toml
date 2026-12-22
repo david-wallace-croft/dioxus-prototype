@@ -57,7 +57,6 @@ cast_possible_truncation = "allow"
 cast_precision_loss = "allow"
 cast_sign_loss = "allow"
 default_trait_access = "allow"
-doc_markdown = "allow"
 manual_string_new = "allow"
 pedantic = { level = "deny", priority = -1 }
 redundant_closure_for_method_calls = "allow"

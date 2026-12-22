@@ -53,7 +53,7 @@ fn drift_primary_color(
   primary_color_plus_drift.clamp(0, 255) as u8
 }
 
-/// Generates a random integer between -maximum_drift and +maximum_drift
+/// Generates a random integer between -`maximum_drift` and +`maximum_drift`
 fn generate_random_drift(maximum_drift: u8) -> i16 {
   let maximum_drift_as_i16: i16 = maximum_drift as i16;
 
