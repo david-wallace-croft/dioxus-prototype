@@ -48,14 +48,14 @@ fn drift_primary_color(
 ) -> u8 {
   let drift: i16 = generate_random_drift(maximum_drift);
 
-  let primary_color_plus_drift: i16 = primary_color as i16 + drift;
+  let primary_color_plus_drift: i16 = i16::from(primary_color) + drift;
 
   primary_color_plus_drift.clamp(0, 255) as u8
 }
 
 /// Generates a random integer between -`maximum_drift` and +`maximum_drift`
 fn generate_random_drift(maximum_drift: u8) -> i16 {
-  let maximum_drift_as_i16: i16 = maximum_drift as i16;
+  let maximum_drift_as_i16: i16 = i16::from(maximum_drift);
 
   // if maximum is 0, width is 1
   // if maximum is 1, width is 3
@@ -73,7 +73,7 @@ fn generate_random_drift(maximum_drift: u8) -> i16 {
   // ...
   // if maximum is 254, 0.0 <= drift < 509.0
   // if maximum is 255, 0.0 <= drift < 511.0
-  let shifted_drift_as_f64: f64 = random() * (range_width as f64);
+  let shifted_drift_as_f64: f64 = random() * f64::from(range_width);
 
   // if maximum is 0, drift is 0
   // if maximum is 1, drift is 0, 1, or 2

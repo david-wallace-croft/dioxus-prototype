@@ -64,9 +64,9 @@ impl Animator {
         .dyn_into::<CanvasRenderingContext2d>()
         .unwrap();
 
-    let canvas_height: f64 = html_canvas_element.height() as f64;
+    let canvas_height: f64 = f64::from(html_canvas_element.height());
 
-    let canvas_width: f64 = html_canvas_element.width() as f64;
+    let canvas_width: f64 = f64::from(html_canvas_element.width());
 
     let frame_rater: Rc<RefCell<dyn FrameRater>> = Rc::new(RefCell::new(
       SimpleFrameRater::new(FRAME_PERIOD_MILLIS_TARGET),

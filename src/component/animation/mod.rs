@@ -70,7 +70,8 @@ pub fn Animation() -> Element {
       Pixels(pixels_vector) => pixels_vector.y,
     };
 
-    let drift_delta: i8 = delta.clamp(i8::MIN as f64, i8::MAX as f64) as i8;
+    let drift_delta: i8 =
+      delta.clamp(f64::from(i8::MIN), f64::from(i8::MAX)) as i8;
 
     user_input_signal
       .with_mut(|user_input: &mut UserInput| user_input.drift = drift_delta);
