@@ -27,6 +27,7 @@ impl Color {
     self.red = drift_primary_color(self.red, maximum_drift);
   }
 
+  #[expect(clippy::cast_sign_loss)]
   pub fn random() -> Self {
     let red: u8 = (random() * 256.) as u8;
 
@@ -42,6 +43,7 @@ impl Color {
   }
 }
 
+#[expect(clippy::cast_sign_loss)]
 fn drift_primary_color(
   primary_color: u8,
   maximum_drift: u8,
