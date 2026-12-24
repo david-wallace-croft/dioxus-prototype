@@ -53,7 +53,6 @@ web = ["dioxus/web"]
 
 [lints.clippy]
 cast_possible_truncation = "allow"
-cast_precision_loss = "allow"
 cast_sign_loss = "allow"
 default_trait_access = "allow"
 manual_string_new = "allow"

@@ -42,6 +42,7 @@ pub fn BarchartRow(
 
   let dollars: String = to_dollars(amount);
 
+  #[expect(clippy::cast_precision_loss)]
   let row_index_f64: f64 = row_index as f64;
 
   rsx! {
