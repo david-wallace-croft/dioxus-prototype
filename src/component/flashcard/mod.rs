@@ -128,7 +128,7 @@ fn on_click_answer_button(
   } else {
     modes_signal.with_mut(|modes| modes[index] = Mode::Incorrect);
 
-    message_signal.set("".to_owned());
+    message_signal.set(String::new());
   }
 }
 
@@ -173,7 +173,7 @@ fn reset(
 ) {
   link_button_disabled_signal.set(true);
 
-  message_signal.set("".to_owned());
+  message_signal.set(String::new());
 
   modes_signal.with_mut(|modes| modes.fill(Mode::Untouched));
 
