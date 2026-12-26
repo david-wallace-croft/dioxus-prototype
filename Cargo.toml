@@ -57,7 +57,7 @@ default_trait_access = "allow"
 pedantic = { level = "deny", priority = -1 }
 redundant_closure_for_method_calls = "allow"
 similar_names = "allow"
-struct_excessive_bools = "allow"
+# struct_excessive_bools = "allow"
 trivially_copy_pass_by_ref = "allow"
 unnecessary_semicolon = "allow"
 

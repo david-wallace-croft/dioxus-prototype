@@ -1,3 +1,4 @@
+#[expect(clippy::struct_excessive_bools)]
 #[derive(Default)]
 pub struct UserInput {
   pub blur: bool,
