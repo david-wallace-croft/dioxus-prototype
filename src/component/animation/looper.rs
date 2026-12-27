@@ -32,7 +32,7 @@ impl LoopUpdater for Looper {
       debug!("stopping");
 
       return true;
-    };
+    }
 
     // Take the user input and replace it with the default values to reset
 
