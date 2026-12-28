@@ -52,7 +52,6 @@ server = ["dioxus/server"]
 web = ["dioxus/web"]
 
 [lints.clippy]
-cast_possible_truncation = "allow"
 default_trait_access = "allow"
 pedantic = { level = "deny", priority = -1 }
 redundant_closure_for_method_calls = "allow"

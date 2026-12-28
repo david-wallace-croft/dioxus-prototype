@@ -70,6 +70,7 @@ pub fn Animation() -> Element {
       Pixels(pixels_vector) => pixels_vector.y,
     };
 
+    #[expect(clippy::cast_possible_truncation)]
     let drift_delta: i8 =
       delta.clamp(f64::from(i8::MIN), f64::from(i8::MAX)) as i8;
 

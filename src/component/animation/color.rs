@@ -27,6 +27,7 @@ impl Color {
     self.red = drift_primary_color(self.red, maximum_drift);
   }
 
+  #[expect(clippy::cast_possible_truncation)]
   #[expect(clippy::cast_sign_loss)]
   pub fn random() -> Self {
     let red: u8 = (random() * 256.) as u8;
@@ -84,6 +85,7 @@ fn generate_random_drift(maximum_drift: u8) -> i16 {
   // ...
   // if maximum is 254, drift is 0, 1, 2, ..., 507, or 508
   // if maximum is 255, drift is 0, 1, 2, ..., 509, or 510
+  #[expect(clippy::cast_possible_truncation)]
   let shifted_drift_as_i16: i16 = shifted_drift_as_f64 as i16;
 
   // if maximum is 0, drift is 0
