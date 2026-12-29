@@ -56,7 +56,6 @@ default_trait_access = "allow"
 pedantic = { level = "deny", priority = -1 }
 redundant_closure_for_method_calls = "allow"
 similar_names = "allow"
-trivially_copy_pass_by_ref = "allow"
 
 [profile.wasm-dev]
 inherits = "dev"

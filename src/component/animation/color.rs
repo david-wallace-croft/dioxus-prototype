@@ -8,8 +8,8 @@ pub struct Color {
 }
 
 impl Color {
-  pub fn as_fill_style_string(&self) -> String {
-    let &Color {
+  pub fn as_fill_style_string(self) -> String {
+    let Color {
       blue,
       green,
       red,
