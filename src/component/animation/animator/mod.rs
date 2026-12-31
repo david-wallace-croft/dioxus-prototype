@@ -73,7 +73,7 @@ impl Animator {
     ));
 
     let frame_rater_updater_input: Rc<RefCell<FrameRaterUpdaterInput>> =
-      Default::default();
+      Rc::default();
 
     let frame_rater_updater: Rc<RefCell<FrameRaterUpdater>> =
       Rc::new(RefCell::new(FrameRaterUpdater::new(
