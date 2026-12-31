@@ -9,7 +9,7 @@ impl Default for Card {
       "0", "4", "12", "14", "42", "44", "48", "55", "84", "99",
     ]
     .into_iter()
-    .map(|s| s.to_owned())
+    .map(str::to_owned)
     .collect();
 
     let correct_answer_index: usize = 6;

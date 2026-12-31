@@ -53,7 +53,6 @@ web = ["dioxus/web"]
 
 [lints.clippy]
 pedantic = { level = "deny", priority = -1 }
-redundant_closure_for_method_calls = "allow"
 similar_names = "allow"
 
 [profile.wasm-dev]
