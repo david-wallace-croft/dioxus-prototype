@@ -57,6 +57,7 @@ fn drift_primary_color(
 }
 
 /// Generates a random integer between -`maximum_drift` and +`maximum_drift`
+#[expect(clippy::similar_names)]
 fn generate_random_drift(maximum_drift: u8) -> i16 {
   let maximum_drift_as_i16: i16 = i16::from(maximum_drift);
 
